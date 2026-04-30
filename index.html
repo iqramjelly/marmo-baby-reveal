@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Marmo's Baby #2 — Boy or Girl? 🍼</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --red: #E31837;
+      --blue: #0065A4;
+      --yellow: #FFD700;
+      --green: #6AB420;
+      --pink: #FF5CA0;
+      --purple: #8B5CF6;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: #fff9f0;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Confetti stripe header */
+    .stripe {
+      height: 14px;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--red) 0 40px,
+        var(--yellow) 40px 80px,
+        var(--blue) 80px 120px,
+        var(--green) 120px 160px,
+        var(--pink) 160px 200px
+      );
+    }
+
+    header {
+      background: var(--yellow);
+      text-align: center;
+      padding: 24px 20px 16px;
+      position: relative;
+      border-bottom: 6px solid var(--red);
+    }
+
+    .brand {
+      font-family: 'Fredoka One', cursive;
+      font-size: 1.1rem;
+      color: var(--red);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .star-badge {
+      display: inline-block;
+      background: var(--red);
+      color: white;
+      font-family: 'Fredoka One', cursive;
+      font-size: 0.75rem;
+      padding: 2px 10px;
+      border-radius: 20px;
+      margin-left: 8px;
+      vertical-align: middle;
+      letter-spacing: 1px;
+    }
+
+    .hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 20px 20px;
+      gap: 24px;
+    }
+
+    .announcement-bubble {
+      background: white;
+      border: 5px solid var(--blue);
+      border-radius: 24px;
+      padding: 24px 32px;
+      text-align: center;
+      max-width: 540px;
+      box-shadow: 8px 8px 0 var(--blue);
+      position: relative;
+    }
+
+    .announcement-bubble::before {
+      content: '🍼';
+      font-size: 2.5rem;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .announcement-bubble h1 {
+      font-family: 'Fredoka One', cursive;
+      font-size: clamp(2rem, 6vw, 3.2rem);
+      color: var(--red);
+      line-height: 1.1;
+      margin-bottom: 8px;
+    }
+
+    .announcement-bubble p {
+      font-size: 1.1rem;
+      color: #444;
+      font-weight: 700;
+    }
+
+    .photo-frame {
+      position: relative;
+      border-radius: 20px;
+      border: 6px solid var(--yellow);
+      box-shadow: 8px 8px 0 var(--red);
+      overflow: hidden;
+      max-width: 360px;
+      width: 100%;
+    }
+
+    .photo-frame img {
+      display: block;
+      width: 100%;
+      height: 420px;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    .photo-label {
+      background: var(--red);
+      color: white;
+      font-family: 'Fredoka One', cursive;
+      font-size: 1.1rem;
+      text-align: center;
+      padding: 10px;
+      letter-spacing: 1px;
+    }
+
+    .poll-section {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 20px 20px 60px;
+    }
+
+    .poll-question {
+      background: var(--blue);
+      color: white;
+      font-family: 'Fredoka One', cursive;
+      font-size: clamp(1.5rem, 4.5vw, 2rem);
+      text-align: center;
+      padding: 20px 24px;
+      border-radius: 20px 20px 0 0;
+      border: 5px solid #003f7a;
+      border-bottom: none;
+      line-height: 1.3;
+    }
+
+    .poll-box {
+      background: white;
+      border: 5px solid var(--blue);
+      border-radius: 0 0 20px 20px;
+      padding: 28px 24px 32px;
+      box-shadow: 8px 8px 0 var(--blue);
+    }
+
+    .vote-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .vote-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 24px 16px;
+      border-radius: 18px;
+      border: 4px solid transparent;
+      cursor: pointer;
+      font-family: 'Fredoka One', cursive;
+      font-size: 1.6rem;
+      color: white;
+      transition: transform 0.15s, box-shadow 0.15s;
+      user-select: none;
+    }
+
+    .vote-btn:hover:not(:disabled) {
+      transform: translateY(-4px) scale(1.03);
+    }
+
+    .vote-btn:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
+    .vote-btn:disabled {
+      cursor: default;
+    }
+
+    .vote-btn .emoji {
+      font-size: 3rem;
+      display: block;
+    }
+
+    .btn-girl {
+      background: linear-gradient(135deg, #FF5CA0, #FF89BD);
+      box-shadow: 0 6px 0 #cc3070;
+      border-color: #FF5CA0;
+    }
+
+    .btn-girl.voted {
+      background: linear-gradient(135deg, #FF5CA0, #FF89BD);
+      box-shadow: 0 2px 0 #cc3070;
+      outline: 5px solid #FF5CA0;
+      outline-offset: 3px;
+    }
+
+    .btn-boy {
+      background: linear-gradient(135deg, #0065A4, #3a9ad9);
+      box-shadow: 0 6px 0 #003f7a;
+      border-color: #0065A4;
+    }
+
+    .btn-boy.voted {
+      background: linear-gradient(135deg, #0065A4, #3a9ad9);
+      box-shadow: 0 2px 0 #003f7a;
+      outline: 5px solid #0065A4;
+      outline-offset: 3px;
+    }
+
+    .results-bar {
+      margin-top: 4px;
+    }
+
+    .bar-label {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 900;
+      font-size: 0.95rem;
+      margin-bottom: 6px;
+    }
+
+    .bar-label .girl-label { color: #FF5CA0; }
+    .bar-label .boy-label { color: #0065A4; }
+
+    .bar-track {
+      background: #f0f0f0;
+      border-radius: 99px;
+      height: 28px;
+      overflow: hidden;
+      border: 3px solid #ddd;
+      display: flex;
+    }
+
+    .bar-girl {
+      background: linear-gradient(90deg, #FF5CA0, #FF89BD);
+      border-radius: 99px 0 0 99px;
+      height: 100%;
+      transition: width 0.6s cubic-bezier(.34,1.56,.64,1);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-right: 8px;
+      font-size: 0.8rem;
+      font-weight: 900;
+      color: white;
+    }
+
+    .bar-boy {
+      background: linear-gradient(90deg, #0065A4, #3a9ad9);
+      border-radius: 0 99px 99px 0;
+      height: 100%;
+      transition: width 0.6s cubic-bezier(.34,1.56,.64,1);
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      padding-left: 8px;
+      font-size: 0.8rem;
+      font-weight: 900;
+      color: white;
+    }
+
+    .total-votes {
+      text-align: center;
+      font-size: 0.9rem;
+      color: #888;
+      margin-top: 10px;
+      font-weight: 700;
+    }
+
+    .voted-msg {
+      display: none;
+      text-align: center;
+      font-family: 'Fredoka One', cursive;
+      font-size: 1.3rem;
+      color: var(--green);
+      margin-bottom: 16px;
+      animation: pop 0.4s cubic-bezier(.34,1.56,.64,1);
+    }
+
+    @keyframes pop {
+      from { transform: scale(0.5); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .confetti-burst {
+      display: none;
+      font-size: 2.5rem;
+      text-align: center;
+      animation: float 1s ease-out forwards;
+    }
+
+    @keyframes float {
+      from { opacity: 1; transform: translateY(0); }
+      to { opacity: 0; transform: translateY(-60px); }
+    }
+
+    .footer-stripe {
+      height: 20px;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--yellow) 0 40px,
+        var(--pink) 40px 80px,
+        var(--green) 80px 120px,
+        var(--red) 120px 160px,
+        var(--blue) 160px 200px
+      );
+      margin-top: 20px;
+    }
+
+    .jellyjelly-credit {
+      text-align: center;
+      padding: 16px;
+      font-size: 0.85rem;
+      color: #aaa;
+    }
+
+    .jellyjelly-credit a {
+      color: var(--red);
+      font-weight: 900;
+      text-decoration: none;
+    }
+
+    /* Balloons floating */
+    .balloons {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .balloon {
+      position: absolute;
+      bottom: -120px;
+      font-size: 3rem;
+      animation: rise linear infinite;
+      opacity: 0.7;
+    }
+
+    @keyframes rise {
+      from { transform: translateY(0) rotate(0deg); opacity: 0.7; }
+      to { transform: translateY(-110vh) rotate(15deg); opacity: 0; }
+    }
+
+    main { position: relative; z-index: 1; }
+  </style>
+</head>
+<body>
+
+<div class="balloons" id="balloons"></div>
+
+<div class="stripe"></div>
+
+<header>
+  <div class="brand">Mark Mollé <span class="star-badge">@marmo</span></div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="announcement-bubble">
+      <h1>Baby #2 is on the way! 🎉</h1>
+      <p>Marmo &amp; family are growing — and the Jelly community gets to guess first.</p>
+    </div>
+
+    <div class="photo-frame">
+      <img src="marmo-family.jpeg" alt="Marmo — @marmo on JellyJelly" loading="lazy">
+      <div class="photo-label">✨ marmo on JellyJelly ✨</div>
+    </div>
+  </div>
+
+  <div class="poll-section">
+    <div class="poll-question">
+      Is Arlo getting a<br>sister or a brother? 👀
+    </div>
+
+    <div class="poll-box">
+      <div class="confetti-burst" id="confettiBurst">🎊🎉🎊</div>
+      <div class="voted-msg" id="votedMsg">You voted! 🙌</div>
+
+      <div class="vote-row">
+        <button class="vote-btn btn-girl" id="btnGirl" onclick="castVote('girl')">
+          <span class="emoji">👧🌸</span>
+          Sister!
+        </button>
+        <button class="vote-btn btn-boy" id="btnBoy" onclick="castVote('boy')">
+          <span class="emoji">👦🚂</span>
+          Brother!
+        </button>
+      </div>
+
+      <div class="results-bar" id="resultsBar">
+        <div class="bar-label">
+          <span class="girl-label">👧 Sister <span id="girlPct">50</span>%</span>
+          <span class="boy-label"><span id="boyPct">50</span>% Brother 👦</span>
+        </div>
+        <div class="bar-track">
+          <div class="bar-girl" id="barGirl" style="width:50%"></div>
+          <div class="bar-boy" id="barBoy" style="width:50%"></div>
+        </div>
+        <div class="total-votes" id="totalVotes">0 votes cast</div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<div class="footer-stripe"></div>
+<div class="jellyjelly-credit">
+  Wish granted by 🧞 JellyGenie on <a href="https://jellyjelly.com" target="_blank">JellyJelly</a>
+</div>
+
+<script>
+  // Balloons
+  const balloonEmojis = ['🎈','🎀','🍼','⭐','🌈','🎊','✨'];
+  const balloons = document.getElementById('balloons');
+  for (let i = 0; i < 12; i++) {
+    const b = document.createElement('div');
+    b.className = 'balloon';
+    b.textContent = balloonEmojis[Math.floor(Math.random() * balloonEmojis.length)];
+    b.style.left = Math.random() * 100 + '%';
+    b.style.animationDuration = (8 + Math.random() * 10) + 's';
+    b.style.animationDelay = (Math.random() * 10) + 's';
+    b.style.fontSize = (2 + Math.random() * 2) + 'rem';
+    balloons.appendChild(b);
+  }
+
+  // Poll logic using CountAPI
+  const NAMESPACE = 'marmo-baby-reveal-jelly-2026';
+  let girlCount = 0;
+  let boyCount = 0;
+  let hasVoted = localStorage.getItem('marmo_baby_vote');
+
+  async function fetchCounts() {
+    try {
+      const [gRes, bRes] = await Promise.all([
+        fetch(`https://api.countapi.xyz/get/${NAMESPACE}/girl`),
+        fetch(`https://api.countapi.xyz/get/${NAMESPACE}/boy`)
+      ]);
+      const gData = await gRes.json();
+      const bData = await bRes.json();
+      girlCount = Math.max(0, gData.value || 0);
+      boyCount = Math.max(0, bData.value || 0);
+    } catch {
+      girlCount = girlCount || 0;
+      boyCount = boyCount || 0;
+    }
+    updateBars();
+    if (hasVoted) lockButtons();
+  }
+
+  function updateBars() {
+    const total = girlCount + boyCount;
+    const girlPct = total === 0 ? 50 : Math.round((girlCount / total) * 100);
+    const boyPct = 100 - girlPct;
+    document.getElementById('girlPct').textContent = girlPct;
+    document.getElementById('boyPct').textContent = boyPct;
+    document.getElementById('barGirl').style.width = girlPct + '%';
+    document.getElementById('barBoy').style.width = boyPct + '%';
+    document.getElementById('totalVotes').textContent = total === 0 ? 'Be the first to vote!' : `${total} vote${total !== 1 ? 's' : ''} cast`;
+  }
+
+  async function castVote(choice) {
+    if (localStorage.getItem('marmo_baby_vote')) return;
+    localStorage.setItem('marmo_baby_vote', choice);
+    hasVoted = choice;
+
+    // Optimistic update
+    if (choice === 'girl') girlCount++;
+    else boyCount++;
+    updateBars();
+    lockButtons(choice);
+
+    // Show confetti
+    const burst = document.getElementById('confettiBurst');
+    const msg = document.getElementById('votedMsg');
+    burst.style.display = 'block';
+    msg.style.display = 'block';
+    setTimeout(() => { burst.style.display = 'none'; }, 1200);
+
+    // Hit the counter API
+    try {
+      await fetch(`https://api.countapi.xyz/hit/${NAMESPACE}/${choice}`);
+    } catch {}
+  }
+
+  function lockButtons(voted) {
+    const btnGirl = document.getElementById('btnGirl');
+    const btnBoy = document.getElementById('btnBoy');
+    btnGirl.disabled = true;
+    btnBoy.disabled = true;
+    btnGirl.style.opacity = (voted === 'girl' || !voted) ? '1' : '0.45';
+    btnBoy.style.opacity = (voted === 'boy' || !voted) ? '1' : '0.45';
+    if (voted === 'girl') btnGirl.classList.add('voted');
+    if (voted === 'boy') btnBoy.classList.add('voted');
+    if (hasVoted) {
+      document.getElementById('votedMsg').style.display = 'block';
+    }
+  }
+
+  fetchCounts();
+</script>
+</body>
+</html>
